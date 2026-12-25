@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1114" />
+  <title>ClueLens — Waterfall Animation</title>
+  <meta
+    name="description"
+    content="ClueLens Canyon Cascade Sanctuary animated waterfall backdrop."
+  />
+  <link rel="stylesheet" href="/waterfall-animation.css" />
+</head>
+<body>
+  <canvas
+    id="waterfall-canvas"
+    aria-label="Animated canyon waterfall pouring over dark basalt cliffs into a misty pool"
+  ></canvas>
+  <div class="atmosphere-veil" aria-hidden="true"></div>
+  <div class="caustic-glow" aria-hidden="true"></div>
+
+  <div id="standalone-hud" class="standalone-hud">
+    <header class="wf-topbar">
+      <a href="/" class="wf-brand" aria-label="ClueLens home">
+        <span class="wf-emblem" aria-hidden="true">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="M12 3C7 10 5 13.5 5 16a7 7 0 0 0 14 0c0-2.5-2-6-7-13z" />
+          </svg>
+        </span>
+        <span class="wf-brand-name">ClueLens</span>
+        <span class="wf-brand-sub">Exam Reasoning Coach</span>
+      </a>
+
+      <a href="/chat" class="wf-chat-btn">Skip to chat</a>
+    </header>
+
+    <section class="wf-hero" aria-label="ClueLens waterfall sanctuary">
+      <div class="wf-kicker">
+        <span class="wf-rule" aria-hidden="true"></span>
+        <span>CLUELENS · WATERFALL SANCTUARY</span>
+      </div>
+      <h1 class="wf-title">
+        Descend behind the <em>falling water</em> veil.
+      </h1>
+      <p class="wf-deck">
+        Compare Base and Fine-Tuned Qwen3-1.7B step by step on exam reasoning puzzles.
+      </p>
+    </section>
+  </div>
+
+  <script src="/waterfall-animation.js" defer></script>
+</body>
+</html>

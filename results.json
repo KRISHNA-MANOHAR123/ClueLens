@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "model": "Base Qwen3-1.7B",
+      "metric": "Exact Match (Series)",
+      "value": "64.5%"
+    },
+    {
+      "model": "Base Qwen3-1.7B",
+      "metric": "Exact Match (Seating)",
+      "value": "60.0%"
+    },
+    {
+      "model": "Fine-Tuned Adapter v2",
+      "metric": "Exact Match (Series)",
+      "value": "100.0%"
+    },
+    {
+      "model": "Fine-Tuned Adapter v2",
+      "metric": "Exact Match (Seating)",
+      "value": "100.0%"
+    }
+  ]
+}

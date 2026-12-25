@@ -1,0 +1,189 @@
+:root {
+  --deep-basalt: #0b1114;
+  --river-foam: #f2f6f7;
+  --ochre-earth: #c9b99f;
+  --moss-top: rgba(58, 79, 71, 0.92);
+  --moss-bottom: rgba(29, 43, 39, 0.97);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--deep-basalt);
+  color: var(--river-foam);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#waterfall-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.atmosphere-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 84% 72% at 50% 42%, rgba(11, 17, 20, 0) 44%, rgba(6, 10, 13, 0.56) 100%),
+    linear-gradient(180deg, rgba(8, 13, 16, 0.42) 0%, transparent 22%, transparent 74%, rgba(7, 11, 14, 0.65) 100%);
+}
+
+.caustic-glow {
+  position: fixed;
+  inset: -10%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.14;
+  background:
+    radial-gradient(ellipse 34% 60% at 48% 28%, rgba(226, 238, 242, 0.34) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 48% at 54% 78%, rgba(201, 185, 159, 0.22) 0%, transparent 68%);
+  mix-blend-mode: soft-light;
+}
+
+.standalone-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.is-embedded .standalone-hud {
+  display: none;
+}
+
+.wf-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(16px, 2.6vh, 26px) clamp(16px, 3vw, 40px);
+  background: linear-gradient(180deg, rgba(7, 11, 14, 0.78) 0%, rgba(7, 11, 14, 0) 100%);
+  pointer-events: auto;
+}
+
+.wf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--river-foam);
+}
+
+.wf-emblem {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 246, 247, 0.22);
+  background: linear-gradient(160deg, rgba(27, 38, 44, 0.9), rgba(11, 17, 21, 0.96));
+  display: grid;
+  place-items: center;
+}
+
+.wf-brand-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.wf-brand-sub {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(226, 234, 238, 0.8);
+  padding-left: 11px;
+  border-left: 1px solid rgba(242, 246, 247, 0.25);
+}
+
+.wf-chat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 16px;
+  text-decoration: none;
+  color: var(--river-foam);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(160deg, var(--moss-top), var(--moss-bottom));
+  border-top: 1px solid rgba(201, 185, 159, 0.48);
+  border-left: 1px solid rgba(201, 185, 159, 0.3);
+  border-right: 1px solid rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.64);
+}
+
+.wf-hero {
+  max-width: 520px;
+  margin: 0 0 clamp(32px, 6vh, 72px) clamp(16px, 3vw, 42px);
+  padding: 16px 20px 14px 0;
+}
+
+.wf-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ochre-earth);
+  margin-bottom: 10px;
+}
+
+.wf-rule {
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ochre-earth), rgba(242, 246, 247, 0.4));
+}
+
+.wf-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--river-foam);
+  margin-bottom: 12px;
+  text-shadow: 0 4px 24px rgba(6, 10, 13, 0.85);
+}
+
+.wf-title em {
+  font-style: italic;
+  color: #e9e1d4;
+}
+
+.wf-deck {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: rgba(235, 242, 245, 0.9);
+  padding-left: 12px;
+  border-left: 1px solid rgba(201, 185, 159, 0.52);
+}
+
+@media (max-width: 640px) {
+  .wf-brand-sub {
+    display: none;
+  }
+}
