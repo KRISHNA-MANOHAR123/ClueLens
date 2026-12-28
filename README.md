@@ -150,10 +150,42 @@ python scripts/finetune_lora.py \
 
 ## Honest Benchmarks & Privacy
 
-- **In-format evaluation (`results.json`):** On 400 new generated puzzles (200 per type). Series: base **64.5%** (129/200), old adapter **72.5%** (145/200), v2 **100.0%** (200/200). Seating: base **60.0%** (120/200), old adapter **52.5%** (105/200), v2 **100.0%** (200/200). **Caveat:** these test puzzles share the exact training templates/formats, so 100% reflects in-format fitting, **not** general reasoning.
-- **Unseen wording & other puzzle types (pending run on saved v2 weights):** `docs/retrain_and_evaluate.ipynb` warns that the original training file (`cluelens-training.jsonl`) was missing during v2 training, so v2 may regress on puzzle types outside series and seating. Neither `evaluate_unseen.py` nor multi-type evaluation outputs are checked in yet; we do not fabricate numbers. Run both scripts on the saved `reasoning_v2` weights and publish the results directly (even if they drop):
-  - `scripts/evaluate_unseen.py`: tests base, old adapter, and v2 on reworded seating, six-person seating, decreasing series, and alternating series.
-  - `scripts/evaluate_other_types.py`: tests base, optional old adapter, and v2 across **coding, direction, scheduling, seating, and series** to check broader coverage and catastrophic forgetting against the base model.
+All numbers below are also recorded in `results.json` (greedy decoding, `do_sample=False`, `max_new_tokens=600`). Unseen and 5-type evaluations were run directly against the saved Google Drive `reasoning` and `reasoning_v2` LoRA adapters on an RTX 5060 Laptop GPU (`torch 2.11.0+cu128`, `transformers 4.51.3`, `peft 0.15.2`).
+
+### 1. In-format evaluation (`test_v2.json`, 400 puzzles — shares training templates)
+
+| Puzzle Type | Base Qwen3-1.7B | Old Adapter | Fine-Tuned Adapter v2 |
+| --- | ---: | ---: | ---: |
+| Series (n=200) | 129/200 (64.5%) | 145/200 (72.5%) | 200/200 (100.0%) |
+| Seating (n=200) | 120/200 (60.0%) | 105/200 (52.5%) | 200/200 (100.0%) |
+
+> **Caveat:** These test puzzles share the exact training templates/formats, so **100.0% reflects in-format fitting, not general reasoning.**
+
+### 2. Unseen wording & variations (`scripts/evaluate_unseen.py`, 200 puzzles)
+
+| Variation | Base Qwen3-1.7B | Old Adapter | Fine-Tuned Adapter v2 |
+| --- | ---: | ---: | ---: |
+| Reworded seating ("left of", from right, n=50) | 15/50 (30.0%) | 16/50 (32.0%) | 10/50 (20.0%) |
+| Six-person seating (n=50) | 14/50 (28.0%) | 24/50 (48.0%) | 49/50 (98.0%) |
+| Decreasing series (n=50) | 39/50 (78.0%) | 43/50 (86.0%) | 47/50 (94.0%) |
+| Alternating series (n=50) | 13/50 (26.0%) | 6/50 (12.0%) | 4/50 (8.0%) |
+| **Overall (n=200)** | **81/200 (40.5%)** | **89/200 (44.5%)** | **110/200 (55.0%)** |
+
+v2 generalizes well to **Six-person seating** (98.0% vs 28.0% base) and **Decreasing series** (94.0% vs 78.0% base), but drops **below base** on **Reworded seating** (20.0% vs 30.0%) and **Alternating series** (8.0% vs 26.0%).
+
+### 3. Multi-type regression check (`scripts/evaluate_other_types.py`, 150 puzzles)
+
+| Puzzle Type | Base Qwen3-1.7B | Old Adapter | Fine-Tuned Adapter v2 |
+| --- | ---: | ---: | ---: |
+| Coding (Caesar shift, n=30) | 3/30 (10.0%) | 1/30 (3.3%) | 1/30 (3.3%) |
+| Direction (grid walk, n=30) | 27/30 (90.0%) | 13/30 (43.3%) | 10/30 (33.3%) |
+| Scheduling (day offset, n=30) | 25/30 (83.3%) | 22/30 (73.3%) | 15/30 (50.0%) |
+| Seating (reworded "left of", n=30) | 17/30 (56.7%) | 11/30 (36.7%) | 10/30 (33.3%) |
+| Series (arith / decreasing, n=30) | 28/30 (93.3%) | 30/30 (100.0%) | 30/30 (100.0%) |
+| **Overall (n=150)** | **100/150 (66.7%)** | **77/150 (51.3%)** | **66/150 (44.0%)** |
+
+> **Key finding:** This confirms the warning in `docs/retrain_and_evaluate.ipynb` that training `reasoning_v2` without the original `cluelens-training.jsonl` caused regression (**catastrophic forgetting**) on out-of-distribution types: v2 scores **44.0% overall vs 66.7% for Base Qwen3-1.7B**, with major drops on Direction (-56.7 pts), Scheduling (-33.3 pts), and reworded Seating (-23.4 pts).
+
 - User history, guesses, flagged outputs, study streaks, and spaced-repetition intervals stay strictly in browser `localStorage`.
 - Code licence: **MIT** (`LICENSE`). Base model licence: **Qwen3-1.7B** (Apache License 2.0).
 

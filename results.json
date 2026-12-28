@@ -1,24 +1,45 @@
 {
   "rows": [
-    {
-      "model": "Base Qwen3-1.7B",
-      "metric": "Exact Match (Series)",
-      "value": "64.5%"
-    },
-    {
-      "model": "Base Qwen3-1.7B",
-      "metric": "Exact Match (Seating)",
-      "value": "60.0%"
-    },
-    {
-      "model": "Fine-Tuned Adapter v2",
-      "metric": "Exact Match (Series)",
-      "value": "100.0%"
-    },
-    {
-      "model": "Fine-Tuned Adapter v2",
-      "metric": "Exact Match (Seating)",
-      "value": "100.0%"
-    }
+    { "model": "Base Qwen3-1.7B", "metric": "In-Format: Series (n=200)", "value": "64.5%" },
+    { "model": "Old Adapter", "metric": "In-Format: Series (n=200)", "value": "72.5%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "In-Format: Series (n=200)", "value": "100.0%" },
+    { "model": "Base Qwen3-1.7B", "metric": "In-Format: Seating (n=200)", "value": "60.0%" },
+    { "model": "Old Adapter", "metric": "In-Format: Seating (n=200)", "value": "52.5%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "In-Format: Seating (n=200)", "value": "100.0%" },
+
+    { "model": "Base Qwen3-1.7B", "metric": "Unseen: Reworded seating (n=50)", "value": "30.0%" },
+    { "model": "Old Adapter", "metric": "Unseen: Reworded seating (n=50)", "value": "32.0%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "Unseen: Reworded seating (n=50)", "value": "20.0%" },
+    { "model": "Base Qwen3-1.7B", "metric": "Unseen: Six-person seating (n=50)", "value": "28.0%" },
+    { "model": "Old Adapter", "metric": "Unseen: Six-person seating (n=50)", "value": "48.0%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "Unseen: Six-person seating (n=50)", "value": "98.0%" },
+    { "model": "Base Qwen3-1.7B", "metric": "Unseen: Decreasing series (n=50)", "value": "78.0%" },
+    { "model": "Old Adapter", "metric": "Unseen: Decreasing series (n=50)", "value": "86.0%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "Unseen: Decreasing series (n=50)", "value": "94.0%" },
+    { "model": "Base Qwen3-1.7B", "metric": "Unseen: Alternating series (n=50)", "value": "26.0%" },
+    { "model": "Old Adapter", "metric": "Unseen: Alternating series (n=50)", "value": "12.0%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "Unseen: Alternating series (n=50)", "value": "8.0%" },
+    { "model": "Base Qwen3-1.7B", "metric": "Unseen: Overall (n=200)", "value": "40.5%" },
+    { "model": "Old Adapter", "metric": "Unseen: Overall (n=200)", "value": "44.5%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "Unseen: Overall (n=200)", "value": "55.0%" },
+
+    { "model": "Base Qwen3-1.7B", "metric": "5-Type: Coding (n=30)", "value": "10.0%" },
+    { "model": "Old Adapter", "metric": "5-Type: Coding (n=30)", "value": "3.3%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "5-Type: Coding (n=30)", "value": "3.3%" },
+    { "model": "Base Qwen3-1.7B", "metric": "5-Type: Direction (n=30)", "value": "90.0%" },
+    { "model": "Old Adapter", "metric": "5-Type: Direction (n=30)", "value": "43.3%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "5-Type: Direction (n=30)", "value": "33.3%" },
+    { "model": "Base Qwen3-1.7B", "metric": "5-Type: Scheduling (n=30)", "value": "83.3%" },
+    { "model": "Old Adapter", "metric": "5-Type: Scheduling (n=30)", "value": "73.3%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "5-Type: Scheduling (n=30)", "value": "50.0%" },
+    { "model": "Base Qwen3-1.7B", "metric": "5-Type: Seating (n=30)", "value": "56.7%" },
+    { "model": "Old Adapter", "metric": "5-Type: Seating (n=30)", "value": "36.7%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "5-Type: Seating (n=30)", "value": "33.3%" },
+    { "model": "Base Qwen3-1.7B", "metric": "5-Type: Series (n=30)", "value": "93.3%" },
+    { "model": "Old Adapter", "metric": "5-Type: Series (n=30)", "value": "100.0%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "5-Type: Series (n=30)", "value": "100.0%" },
+    { "model": "Base Qwen3-1.7B", "metric": "5-Type: Overall (n=150)", "value": "66.7%" },
+    { "model": "Old Adapter", "metric": "5-Type: Overall (n=150)", "value": "51.3%" },
+    { "model": "Fine-Tuned Adapter v2", "metric": "5-Type: Overall (n=150)", "value": "44.0%" }
   ]
 }
