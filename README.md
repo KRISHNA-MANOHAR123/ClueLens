@@ -143,41 +143,52 @@ python scripts/finetune_lora.py \
 
 ## Honest Benchmarks & Privacy
 
-All numbers below are also recorded in `results.json` (greedy decoding, `do_sample=False`, `max_new_tokens=600`). Unseen and 5-type evaluations were run directly against the saved Google Drive `reasoning` and `reasoning_v2` LoRA adapters on an RTX 5060 Laptop GPU (`torch 2.11.0+cu128`, `transformers 4.51.3`, `peft 0.15.2`).
+All numbers below come directly from the real saved output files (`eval_results/val_summary.json`, `eval_results/test_final_summary.json`, `eval_results/routing.json`, and `results.json`). All inference used greedy decoding (`do_sample=False`, `max_new_tokens=600`) on an RTX 5060 Laptop GPU (`torch 2.11.0+cu128`, `transformers 4.51.3`, `peft 0.15.2`).
 
-### 1. In-format evaluation (`test_v2.json`, 400 puzzles — shares training templates)
+### 1. Held-out final test (`data/test_final.jsonl`, n=200 — unseen templates, names & words)
 
-| Puzzle Type | Base Qwen3-1.7B | Old Adapter | Fine-Tuned Adapter v2 |
+Wording templates, person names, and cipher words in `test_final` never appear in `train` or `val`. `scripts/generate_data.py` exits non-zero if any puzzle key or test template overlaps across splits.
+
+| Puzzle Type | Base Qwen3-1.7B | Adapter v2 | Adapter v3 | Routed (val-selected) |
+| --- | ---: | ---: | ---: | ---: |
+| Coding (Caesar shift, n=40) | 3/40 (7.5%) | 0/40 (0.0%) | 19/40 (47.5%) | 19/40 (47.5%) |
+| Direction (grid walk, n=40) | 26/40 (65.0%) | 27/40 (67.5%) | 40/40 (100.0%) | 40/40 (100.0%) |
+| Scheduling (weekday offset, n=40) | 32/40 (80.0%) | 17/40 (42.5%) | 39/40 (97.5%) | 39/40 (97.5%) |
+| Seating (5 & 6 people, n=40) | 12/40 (30.0%) | 23/40 (57.5%) | 37/40 (92.5%) | 37/40 (92.5%) |
+| Series (incl. alternating, n=40) | 27/40 (67.5%) | 29/40 (72.5%) | 37/40 (92.5%) | 37/40 (92.5%) |
+| **Overall (n=200)** | **100/200 (50.0%)** | **96/200 (48.0%)** | **172/200 (86.0%)** | **172/200 (86.0%)** |
+
+### 2. Validation set used for routing (`data/val.jsonl`, n=200)
+
+Routing decisions in `shared/router.ts` (`eval_results/routing.json`) are chosen **strictly from `val`**, never from `test_final`. Unknown (`other`) puzzle types always fall back to **Base Qwen3-1.7B**.
+
+| Puzzle Type | Base Qwen3-1.7B | Adapter v2 | Adapter v3 | Selected Route |
+| --- | ---: | ---: | ---: | --- |
+| Coding (n=40) | 9/40 (22.5%) | 1/40 (2.5%) | 28/40 (70.0%) | `v3` |
+| Direction (n=40) | 27/40 (67.5%) | 14/40 (35.0%) | 40/40 (100.0%) | `v3` |
+| Scheduling (n=40) | 36/40 (90.0%) | 15/40 (37.5%) | 40/40 (100.0%) | `v3` |
+| Seating (n=40) | 12/40 (30.0%) | 19/40 (47.5%) | 40/40 (100.0%) | `v3` |
+| Series (n=40) | 26/40 (65.0%) | 33/40 (82.5%) | 39/40 (97.5%) | `v3` |
+| Unknown (`other`) | — | — | — | `base` |
+| **Overall (n=200)** | **110/200 (55.0%)** | **82/200 (41.0%)** | **187/200 (93.5%)** | — |
+
+> **Honest note on Coding:** Even after balanced v3 training, Caesar letter-shift accuracy drops from **70.0% (`val`)** to **47.5% (`test_final`)** on unseen wording templates and words. The UI displays which model answered (`Answered by: Fine-tuned v3` vs `Answered by: Base Qwen3-1.7B`) and runs deterministic rule verification across all 5 supported types (keeping `Could not check` for anything unsupported).
+
+### 3. Legacy v2 baseline (before v3 retraining)
+
+| Suite | Base Qwen3-1.7B | Old Adapter | Adapter v2 |
 | --- | ---: | ---: | ---: |
-| Series (n=200) | 129/200 (64.5%) | 145/200 (72.5%) | 200/200 (100.0%) |
-| Seating (n=200) | 120/200 (60.0%) | 105/200 (52.5%) | 200/200 (100.0%) |
+| In-format `test_v2.json` (n=400, shares training templates) | 64.5% Series / 60.0% Seating | 72.5% Series / 52.5% Seating | 100.0% Series / 100.0% Seating |
+| Unseen wording (`scripts/evaluate_unseen.py`, n=200) | 81/200 (40.5%) | 89/200 (44.5%) | 110/200 (55.0%) *(20.0% reworded seating, 8.0% alt. series)* |
+| Legacy 5-type (`scripts/evaluate_other_types.py`, n=150) | 100/150 (66.7%) | 77/150 (51.3%) | 66/150 (44.0%) |
 
-> **Caveat:** These test puzzles share the exact training templates/formats, so **100.0% reflects in-format fitting, not general reasoning.**
+### What changed since the recorded demo video ([youtu.be/zlnYBClnK3g](https://youtu.be/zlnYBClnK3g))
 
-### 2. Unseen wording & variations (`scripts/evaluate_unseen.py`, 200 puzzles)
-
-| Variation | Base Qwen3-1.7B | Old Adapter | Fine-Tuned Adapter v2 |
-| --- | ---: | ---: | ---: |
-| Reworded seating ("left of", from right, n=50) | 15/50 (30.0%) | 16/50 (32.0%) | 10/50 (20.0%) |
-| Six-person seating (n=50) | 14/50 (28.0%) | 24/50 (48.0%) | 49/50 (98.0%) |
-| Decreasing series (n=50) | 39/50 (78.0%) | 43/50 (86.0%) | 47/50 (94.0%) |
-| Alternating series (n=50) | 13/50 (26.0%) | 6/50 (12.0%) | 4/50 (8.0%) |
-| **Overall (n=200)** | **81/200 (40.5%)** | **89/200 (44.5%)** | **110/200 (55.0%)** |
-
-v2 generalizes well to **Six-person seating** (98.0% vs 28.0% base) and **Decreasing series** (94.0% vs 78.0% base), but drops **below base** on **Reworded seating** (20.0% vs 30.0%) and **Alternating series** (8.0% vs 26.0%).
-
-### 3. Multi-type regression check (`scripts/evaluate_other_types.py`, 150 puzzles)
-
-| Puzzle Type | Base Qwen3-1.7B | Old Adapter | Fine-Tuned Adapter v2 |
-| --- | ---: | ---: | ---: |
-| Coding (Caesar shift, n=30) | 3/30 (10.0%) | 1/30 (3.3%) | 1/30 (3.3%) |
-| Direction (grid walk, n=30) | 27/30 (90.0%) | 13/30 (43.3%) | 10/30 (33.3%) |
-| Scheduling (day offset, n=30) | 25/30 (83.3%) | 22/30 (73.3%) | 15/30 (50.0%) |
-| Seating (reworded "left of", n=30) | 17/30 (56.7%) | 11/30 (36.7%) | 10/30 (33.3%) |
-| Series (arith / decreasing, n=30) | 28/30 (93.3%) | 30/30 (100.0%) | 30/30 (100.0%) |
-| **Overall (n=150)** | **100/150 (66.7%)** | **77/150 (51.3%)** | **66/150 (44.0%)** |
-
-> **Key finding:** This confirms the warning in `docs/retrain_and_evaluate.ipynb` that training `reasoning_v2` without the original `cluelens-training.jsonl` caused regression (**catastrophic forgetting**) on out-of-distribution types: v2 scores **44.0% overall vs 66.7% for Base Qwen3-1.7B**, with major drops on Direction (-56.7 pts), Scheduling (-33.3 pts), and reworded Seating (-23.4 pts).
+The linked demo video is kept intact above. These updates landed after it was recorded and may be worth showing in a quick updated clip:
+- Trained **LoRA adapter v3** from base `Qwen/Qwen3-1.7B` on balanced, verified 5-type data (`86.0%` overall on strictly held-out `test_final` vs `50.0%` Base and `48.0%` v2).
+- Added validation-driven routing (`shared/router.ts`) and an **active-model badge** (`Answered by: Fine-tuned v3` / `Answered by: Base Qwen3-1.7B`) in `ReasoningStage.tsx`.
+- Extended the deterministic rule verifier (`shared/verifier.ts`) to **Direction**, **Scheduling**, and **Caesar Coding** (in addition to Series and Seating).
+- Added `Dockerfile`, MIT `LICENSE`, and route-level code splitting (main entry bundle `8.64 kB`).
 
 - User history, guesses, flagged outputs, study streaks, and spaced-repetition intervals stay strictly in browser `localStorage`.
 - Code licence: **MIT** (`LICENSE`). Base model licence: **Qwen3-1.7B** (Apache License 2.0).
