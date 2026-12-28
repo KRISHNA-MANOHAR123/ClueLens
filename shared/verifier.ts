@@ -1,6 +1,6 @@
 import { parseReasoningOutput } from './reasoning.ts';
 
-export type PuzzleCategory = 'series' | 'seating' | 'other';
+export type PuzzleCategory = 'series' | 'seating' | 'direction' | 'scheduling' | 'coding' | 'other';
 export type VerificationStatus = 'correct' | 'wrong' | 'uncheckable';
 
 export interface BrokenStepInfo {
@@ -1829,6 +1829,165 @@ function findFirstBrokenSeatingStep(
 }
 
 // ============================================================================
+// PART 3: DETERMINISTIC DIRECTION, SCHEDULING, AND CAESAR CODING VERIFIERS
+// ============================================================================
+
+const WEEKDAYS = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+] as const;
+
+interface DirectionSolution {
+  expectedAnswer: string;
+  dx: number;
+  dy: number;
+  patternSummary: string;
+}
+
+function solveDirection(puzzle: string): DirectionSolution | null {
+  const legRe =
+    /\b(-?\d+(?:\.\d+)?)\s*(?:km|kilometers?|kilometres?|m|meters?|metres?|miles?|mi|units?)\s+(?:due\s+|toward\s+the\s+|towards?\s+the\s+)?(north|south|east|west)\b/gi;
+  const legs: Array<{ dist: number; dir: string }> = [];
+  let m: RegExpExecArray | null = legRe.exec(puzzle);
+  while (m !== null) {
+    const dist = Number(m[1]);
+    if (Number.isFinite(dist) && dist > 0) {
+      legs.push({ dist, dir: m[2].toLowerCase() });
+    }
+    m = legRe.exec(puzzle);
+  }
+  if (legs.length < 2) return null;
+  if (!/\b(?:direction|compass|from\s+(?:the\s+)?(?:start|starting\s+point|origin|home))\b/i.test(puzzle)) {
+    return null;
+  }
+  // Avoid hijacking puzzles that ask for distance rather than direction
+  if (/\bhow\s+far\b|\bshortest\s+distance\b|\btotal\s+distance\b/i.test(puzzle)) {
+    return null;
+  }
+
+  let dx = 0;
+  let dy = 0;
+  for (const leg of legs) {
+    if (leg.dir === 'north') dy += leg.dist;
+    else if (leg.dir === 'south') dy -= leg.dist;
+    else if (leg.dir === 'east') dx += leg.dist;
+    else if (leg.dir === 'west') dx -= leg.dist;
+  }
+
+  const ns = dy > 1e-9 ? 'north' : dy < -1e-9 ? 'south' : '';
+  const ew = dx > 1e-9 ? 'east' : dx < -1e-9 ? 'west' : '';
+  if (!ns && !ew) return null;
+  const expectedAnswer = ns && ew ? `${ns}-${ew}` : ns || ew;
+  return {
+    expectedAnswer,
+    dx,
+    dy,
+    patternSummary: `Net displacement: x=${formatNumber(dx)}, y=${formatNumber(dy)}`,
+  };
+}
+
+function normalizeDirectionText(raw: string): string | null {
+  const lower = raw.toLowerCase().trim();
+  if (!lower || UNREADABLE_RE.test(lower)) return null;
+  if (/\b(north[\s-]*east|ne)\b/.test(lower)) return 'north-east';
+  if (/\b(north[\s-]*west|nw)\b/.test(lower)) return 'north-west';
+  if (/\b(south[\s-]*east|se)\b/.test(lower)) return 'south-east';
+  if (/\b(south[\s-]*west|sw)\b/.test(lower)) return 'south-west';
+  const card = lower.match(/\b(north|south|east|west)\b/g);
+  if (card && card.length > 0) return card[card.length - 1];
+  return null;
+}
+
+interface SchedulingSolution {
+  expectedAnswer: string;
+  startDay: string;
+  offset: number;
+  direction: 'later' | 'earlier';
+  patternSummary: string;
+}
+
+function solveScheduling(puzzle: string): SchedulingSolution | null {
+  const dayRe = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i;
+  const dayMatch = puzzle.match(dayRe);
+  if (!dayMatch) return null;
+
+  const offMatch = puzzle.match(
+    /\b(\d{1,4})\s+days?\s+(later|after|following|earlier|before|preceding)\b/i,
+  );
+  if (!offMatch) return null;
+
+  const startIdx = WEEKDAYS.findIndex(
+    (d) => d.toLowerCase() === dayMatch[1].toLowerCase(),
+  );
+  const offset = Number(offMatch[1]);
+  if (startIdx < 0 || !Number.isInteger(offset) || offset < 0) return null;
+
+  const rel = offMatch[2].toLowerCase();
+  const isLater = rel === 'later' || rel === 'after' || rel === 'following';
+  const delta = isLater ? offset : -offset;
+  const endIdx = (((startIdx + delta) % 7) + 7) % 7;
+  const expectedAnswer = WEEKDAYS[endIdx];
+  const op = isLater ? '+' : '-';
+  return {
+    expectedAnswer,
+    startDay: WEEKDAYS[startIdx],
+    offset,
+    direction: isLater ? 'later' : 'earlier',
+    patternSummary: `${WEEKDAYS[startIdx]} ${op} ${offset} mod 7 = ${expectedAnswer}`,
+  };
+}
+
+interface CodingSolution {
+  expectedAnswer: string;
+  shift: number;
+  sourceWord: string;
+  patternSummary: string;
+}
+
+function solveCaesarCoding(puzzle: string): CodingSolution | null {
+  const exampleMatch = puzzle.match(
+    /\b(?:code|cipher|rule|becomes?|written\s+as|coded\s+as|converts?)\b[\s\S]{0,40}?\b([A-Z]{2,12})\b\s+(?:is\s+written\s+as|is\s+coded\s+as|into|becomes|to)\s+\b([A-Z]{2,12})\b/,
+  );
+  if (!exampleMatch) return null;
+  const w1 = exampleMatch[1];
+  const c1 = exampleMatch[2];
+  if (w1.length !== c1.length) return null;
+
+  const shifts = new Set<number>();
+  for (let i = 0; i < w1.length; i++) {
+    const s = ((c1.charCodeAt(i) - w1.charCodeAt(i)) % 26 + 26) % 26;
+    shifts.add(s);
+  }
+  if (shifts.size !== 1) return null;
+  const shift = Array.from(shifts)[0];
+  if (shift === 0) return null;
+
+  const afterExample = puzzle.slice((exampleMatch.index ?? 0) + exampleMatch[0].length);
+  const targetMatch = afterExample.match(
+    /\b(?:how\s+is|code\s+for|encode|what\s+does|for)\s+\b([A-Z]{2,12})\b/i,
+  );
+  if (!targetMatch) return null;
+  const w2 = targetMatch[1];
+  if (!/^[A-Z]{2,12}$/.test(w2)) return null;
+
+  let encoded = '';
+  for (let i = 0; i < w2.length; i++) {
+    encoded += String.fromCharCode(((w2.charCodeAt(i) - 65 + shift) % 26) + 65);
+  }
+  return {
+    expectedAnswer: encoded,
+    shift,
+    sourceWord: w2,
+    patternSummary: `Constant Caesar shift (+${shift} mod 26): ${w2} -> ${encoded}`,
+  };
+}
+
+// ============================================================================
 // PUBLIC API
 // ============================================================================
 
@@ -1860,10 +2019,49 @@ export function analyzePuzzle(puzzle: string): PuzzleAnalysis {
     };
   }
 
+  // Check Direction
+  const dirSol = solveDirection(puzzle);
+  if (dirSol) {
+    return {
+      category: 'direction',
+      checkable: true,
+      reason: `Solved deterministically: ${dirSol.patternSummary}.`,
+      expectedAnswer: dirSol.expectedAnswer,
+      acceptedAnswers: [dirSol.expectedAnswer],
+      patternSummary: dirSol.patternSummary,
+    };
+  }
+
+  // Check Scheduling
+  const schedSol = solveScheduling(puzzle);
+  if (schedSol) {
+    return {
+      category: 'scheduling',
+      checkable: true,
+      reason: `Solved deterministically: ${schedSol.patternSummary}.`,
+      expectedAnswer: schedSol.expectedAnswer,
+      acceptedAnswers: [schedSol.expectedAnswer],
+      patternSummary: schedSol.patternSummary,
+    };
+  }
+
+  // Check Letter-shift Coding
+  const codingSol = solveCaesarCoding(puzzle);
+  if (codingSol) {
+    return {
+      category: 'coding',
+      checkable: true,
+      reason: `Solved deterministically: ${codingSol.patternSummary}.`,
+      expectedAnswer: codingSol.expectedAnswer,
+      acceptedAnswers: [codingSol.expectedAnswer],
+      patternSummary: codingSol.patternSummary,
+    };
+  }
+
   return {
     category: 'other',
     checkable: false,
-    reason: 'Automatic verifier currently supports Series and Seating puzzles only.',
+    reason: 'Automatic verifier supports Series, Seating, Direction, Scheduling, and Caesar Coding puzzles.',
   };
 }
 
@@ -1957,12 +2155,101 @@ export function verifyModelResponse(
     };
   }
 
+  // 3. Direction verification
+  const dirSol = solveDirection(puzzle);
+  if (dirSol) {
+    const modelDir = normalizeDirectionText(parsed.extractedAnswer);
+    if (!modelDir) {
+      return {
+        category: 'direction',
+        status: 'uncheckable',
+        label: 'Could not check',
+        expectedAnswer: dirSol.expectedAnswer,
+        modelAnswer: parsed.extractedAnswer,
+        reason: 'Model answer could not be read as a compass direction.',
+      };
+    }
+    const isCorrect = modelDir === dirSol.expectedAnswer;
+    return {
+      category: 'direction',
+      status: isCorrect ? 'correct' : 'wrong',
+      label: isCorrect ? 'Correct' : 'Wrong',
+      expectedAnswer: dirSol.expectedAnswer,
+      modelAnswer: modelDir,
+      reason: isCorrect
+        ? `Matches ${dirSol.patternSummary} (${dirSol.expectedAnswer}).`
+        : `Model answered ${modelDir}, but ${dirSol.patternSummary} gives ${dirSol.expectedAnswer}.`,
+    };
+  }
+
+  // 4. Scheduling verification
+  const schedSol = solveScheduling(puzzle);
+  if (schedSol) {
+    const foundDays = parsed.extractedAnswer.match(
+      /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi,
+    );
+    if (!foundDays || foundDays.length === 0) {
+      return {
+        category: 'scheduling',
+        status: 'uncheckable',
+        label: 'Could not check',
+        expectedAnswer: schedSol.expectedAnswer,
+        modelAnswer: parsed.extractedAnswer,
+        reason: 'Model answer could not be read as a day of the week.',
+      };
+    }
+    const modelDay =
+      WEEKDAYS.find(
+        (d) => d.toLowerCase() === foundDays[foundDays.length - 1].toLowerCase(),
+      ) ?? foundDays[foundDays.length - 1];
+    const isCorrect = modelDay.toLowerCase() === schedSol.expectedAnswer.toLowerCase();
+    return {
+      category: 'scheduling',
+      status: isCorrect ? 'correct' : 'wrong',
+      label: isCorrect ? 'Correct' : 'Wrong',
+      expectedAnswer: schedSol.expectedAnswer,
+      modelAnswer: modelDay,
+      reason: isCorrect
+        ? `Matches ${schedSol.patternSummary}.`
+        : `Model answered ${modelDay}, but ${schedSol.patternSummary}.`,
+    };
+  }
+
+  // 5. Caesar letter-shift Coding verification
+  const codingSol = solveCaesarCoding(puzzle);
+  if (codingSol) {
+    const re = new RegExp(`\\b([A-Z]{${codingSol.sourceWord.length}})\\b`, 'g');
+    const matches = parsed.extractedAnswer.toUpperCase().match(re);
+    if (!matches || matches.length === 0) {
+      return {
+        category: 'coding',
+        status: 'uncheckable',
+        label: 'Could not check',
+        expectedAnswer: codingSol.expectedAnswer,
+        modelAnswer: parsed.extractedAnswer,
+        reason: `Model answer could not be read as a ${codingSol.sourceWord.length}-letter encoded word.`,
+      };
+    }
+    const modelWord = matches[matches.length - 1];
+    const isCorrect = modelWord === codingSol.expectedAnswer;
+    return {
+      category: 'coding',
+      status: isCorrect ? 'correct' : 'wrong',
+      label: isCorrect ? 'Correct' : 'Wrong',
+      expectedAnswer: codingSol.expectedAnswer,
+      modelAnswer: modelWord,
+      reason: isCorrect
+        ? `Matches ${codingSol.patternSummary}.`
+        : `Model answered ${modelWord}, but ${codingSol.patternSummary}.`,
+    };
+  }
+
   return {
     category: 'other',
     status: 'uncheckable',
     label: 'Could not check',
     modelAnswer: parsed.extractedAnswer,
-    reason: 'Automatic verifier supports Series and Seating puzzles.',
+    reason: 'Automatic verifier supports Series, Seating, Direction, Scheduling, and Caesar Coding puzzles.',
   };
 }
 

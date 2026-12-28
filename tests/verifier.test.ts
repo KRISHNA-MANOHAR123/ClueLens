@@ -370,3 +370,52 @@ test('"second from the left" is not read as the left end', () => {
   assert.equal(r.fineTuned.status, 'correct');
 });
 
+test('Direction verifier checks compass directions and rejects distance questions', () => {
+  const p =
+    'A student walks 5 km north, then turns and walks 3 km east. In which direction is the student from the starting point?';
+  const analysis = analyzePuzzle(p);
+  assert.equal(analysis.category, 'direction');
+  assert.equal(analysis.checkable, true);
+  assert.equal(analysis.expectedAnswer, 'north-east');
+
+  assert.equal(verifyModelResponse(p, 'ANSWER: north-east').status, 'correct');
+  assert.equal(verifyModelResponse(p, 'ANSWER: NE').status, 'correct');
+  assert.equal(verifyModelResponse(p, 'ANSWER: south-west').status, 'wrong');
+  assert.equal(verifyModelResponse(p, 'ANSWER: unknown').status, 'uncheckable');
+
+  const distQ = 'A student walks 3 km north and 4 km east. How far is the student from the start?';
+  assert.equal(analyzePuzzle(distQ).category, 'other');
+});
+
+test('Scheduling verifier checks modulo-7 weekday offsets (later & earlier)', () => {
+  const later =
+    'A project review is scheduled on Monday. The follow-up meeting is exactly 10 days later. On which day of the week is the follow-up meeting?';
+  const a1 = analyzePuzzle(later);
+  assert.equal(a1.category, 'scheduling');
+  assert.equal(a1.expectedAnswer, 'Thursday');
+  assert.equal(verifyModelResponse(later, 'ANSWER: Thursday').status, 'correct');
+  assert.equal(verifyModelResponse(later, 'ANSWER: Friday').status, 'wrong');
+
+  const earlier =
+    'If the workshop falls on Tuesday, what day of the week is 9 days preceding the workshop?';
+  const a2 = analyzePuzzle(earlier);
+  assert.equal(a2.category, 'scheduling');
+  assert.equal(a2.expectedAnswer, 'Sunday');
+  assert.equal(verifyModelResponse(earlier, 'ANSWER: Sunday').status, 'correct');
+});
+
+test('Caesar coding verifier checks constant letter shifts and rejects inconsistent ciphers', () => {
+  const p = 'In a certain code, CAT is written as DBU. How is DOG written in that code?';
+  const a = analyzePuzzle(p);
+  assert.equal(a.category, 'coding');
+  assert.equal(a.checkable, true);
+  assert.equal(a.expectedAnswer, 'EPH');
+  assert.equal(verifyModelResponse(p, 'ANSWER: EPH').status, 'correct');
+  assert.equal(verifyModelResponse(p, 'ANSWER: FQI').status, 'wrong');
+
+  // Non-constant shift -> Could not check
+  const bad = 'In a certain code, CAT is written as DBV. How is DOG written in that code?';
+  assert.equal(analyzePuzzle(bad).checkable, false);
+  assert.equal(verifyModelResponse(bad, 'ANSWER: EPH').label, 'Could not check');
+});
+
