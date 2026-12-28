@@ -334,7 +334,7 @@ def gen_direction(rng: random.Random, split: str) -> tuple[str, str, str, str, s
 def gen_scheduling(rng: random.Random, split: str) -> tuple[str, str, str, str, str]:
     start_idx = rng.randrange(7)
     direction = rng.choice(["later", "earlier"])
-    offset = rng.randint(2, 18)
+    offset = rng.randint(2, 45)
     delta = offset if direction == "later" else -offset
     end_idx = (start_idx + delta) % 7
     gold = DAYS[end_idx]
