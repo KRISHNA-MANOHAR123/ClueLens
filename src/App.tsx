@@ -1,15 +1,38 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
-import { LandingPage } from './pages/LandingPage.tsx';
-import { ChatApp } from './pages/ChatApp.tsx';
-import { DemoTourPage } from './pages/DemoTourPage.tsx';
-import { NotFoundPage } from './pages/NotFoundPage.tsx';
+
+const LandingPage = lazy(() =>
+  import('./pages/LandingPage.tsx').then((m) => ({ default: m.LandingPage })),
+);
+const ChatApp = lazy(() =>
+  import('./pages/ChatApp.tsx').then((m) => ({ default: m.ChatApp })),
+);
+const DemoTourPage = lazy(() =>
+  import('./pages/DemoTourPage.tsx').then((m) => ({ default: m.DemoTourPage })),
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage.tsx').then((m) => ({ default: m.NotFoundPage })),
+);
+
+function RouteFallback() {
+  return (
+    <div
+      className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 text-sm"
+      role="status"
+      aria-live="polite"
+    >
+      Loading ClueLens…
+    </div>
+  );
+}
 
 export default function App() {
   return (
     <ErrorBoundary>
       <BrowserRouter>
-        <Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/index.html" element={<LandingPage />} />
             <Route path="/water-landing.html" element={<LandingPage />} />
@@ -55,7 +78,8 @@ export default function App() {
               }
             />
             <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </ErrorBoundary>
   );
