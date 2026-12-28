@@ -7,6 +7,7 @@ Flagged or fixed answers power a local spaced-repetition quiz (1 / 3 / 7 days), 
 All user history stays strictly in your browser's `localStorage`, while live inference runs through a hardened Express proxy with strict CSP and no exposed secrets.
 
 - **Demo video:** [Watch ClueLens on YouTube](https://youtu.be/zlnYBClnK3g) (`https://youtu.be/zlnYBClnK3g`)
+- **v2 LoRA adapter (Hugging Face):** [krishnamanohar01/cluelens-qwen3-1.7b-reasoning-v2](https://huggingface.co/krishnamanohar01/cluelens-qwen3-1.7b-reasoning-v2)
 - **Live web demo:** Not currently hosted with a GPU backend; run locally in Sample Mode (`npm run dev`), open the guided `/demo` tour, or connect your own Gradio GPU server via `GRADIO_URL` (see `DEPLOY.md` and `Dockerfile`).
 
 ---
@@ -106,19 +107,11 @@ The model server needs a GPU (tested training setup: Colab T4). Set these on the
 | Variable | Value |
 | --- | --- |
 | `FINETUNED_MODEL` | `Qwen/Qwen3-1.7B` |
-| `USER_ADAPTER` | `adapters/reasoning_v2` |
+| `USER_ADAPTER` | `krishnamanohar01/cluelens-qwen3-1.7b-reasoning-v2` *(or local `adapters/reasoning_v2`)* |
 | `GRADIO_USER`, `GRADIO_PASS` | Login you choose |
 | `GRADIO_SHARE` | `true` for a temporary public link (Colab) |
 
-The v2 adapter weights are currently saved outside this repository (in Google Drive from the Colab run). To publish them to Hugging Face Hub so judges can load them directly with `USER_ADAPTER=<your-hf-username>/cluelens-qwen3-1.7b-reasoning-v2` without retraining:
-
-```bash
-python scripts/upload_to_hf.py \
-  --adapter /content/drive/MyDrive/cluelens_project/reasoning_v2 \
-  --repo <your-hf-username>/cluelens-qwen3-1.7b-reasoning-v2
-```
-
-Alternatively, reproduce the weights with `docs/retrain_and_evaluate.ipynb` and copy the `reasoning_v2` folder to `adapters/reasoning_v2`. To run without an adapter, leave `USER_ADAPTER` unset.
+The published v2 LoRA adapter is on Hugging Face at **[krishnamanohar01/cluelens-qwen3-1.7b-reasoning-v2](https://huggingface.co/krishnamanohar01/cluelens-qwen3-1.7b-reasoning-v2)** — set `USER_ADAPTER=krishnamanohar01/cluelens-qwen3-1.7b-reasoning-v2` in `app.py` to load it directly without retraining. Alternatively, reproduce the weights with `docs/retrain_and_evaluate.ipynb` and copy the `reasoning_v2` folder to `adapters/reasoning_v2`. To run without an adapter, leave `USER_ADAPTER` unset.
 
 ```bash
 pip install -r requirements.txt
