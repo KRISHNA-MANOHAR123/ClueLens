@@ -22,6 +22,7 @@ import {
   type BrokenStepInfo,
   type ModelVerificationResult,
 } from '../../shared/verifier.ts';
+import { routePuzzle } from '../../shared/router.ts';
 import { answersRoughlyMatch } from '../lib/storage.ts';
 import type { SolveRecord } from '../types.ts';
 import { SeatingDiagram } from './SeatingDiagram.tsx';
@@ -160,6 +161,7 @@ export function ReasoningStage({
     () => analyzeAndVerify(record.puzzle, record.base, record.fineTuned),
     [record.puzzle, record.base, record.fineTuned],
   );
+  const route = useMemo(() => routePuzzle(record.puzzle), [record.puzzle]);
 
   const nextHeading =
     revealedCount < HEADINGS.length ? HEADINGS[revealedCount] : null;
@@ -221,6 +223,17 @@ export function ReasoningStage({
             <span aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">
               {revealedCount} / {HEADINGS.length} revealed
+            </span>
+            <span aria-hidden="true">·</span>
+            <span
+              title={route.reason}
+              className={
+                route.selectedModel === 'v3'
+                  ? 'inline-flex items-center rounded-full px-2 py-0.5 font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60'
+                  : 'inline-flex items-center rounded-full px-2 py-0.5 font-medium bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800/70 dark:text-slate-300 dark:border-slate-700'
+              }
+            >
+              {route.label}
             </span>
           </div>
           <h2

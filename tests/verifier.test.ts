@@ -6,6 +6,7 @@ import {
   verifyModelResponse,
   analyzeAndVerify,
 } from '../shared/verifier.ts';
+import { routePuzzle } from '../shared/router.ts';
 import { EXAMPLE_PUZZLES, lookupSampleResult } from '../shared/examples.ts';
 import { buildChartsFromResults } from '../src/landing/chartsData.ts';
 
@@ -417,5 +418,26 @@ test('Caesar coding verifier checks constant letter shifts and rejects inconsist
   const bad = 'In a certain code, CAT is written as DBV. How is DOG written in that code?';
   assert.equal(analyzePuzzle(bad).checkable, false);
   assert.equal(verifyModelResponse(bad, 'ANSWER: EPH').label, 'Could not check');
+});
+
+test('Router routes validation-selected types and defaults unknown types to base', () => {
+  assert.equal(routePuzzle('Find the next number: 2, 4, 6, 8, ?').selectedModel, 'v3');
+  assert.equal(
+    routePuzzle('A student walks 3 km north, then 4 km east. In which direction is the student from the starting point?').selectedModel,
+    'v3',
+  );
+  assert.equal(
+    routePuzzle('A meeting is on Monday. Another is 10 days later. Which day of the week is it?').selectedModel,
+    'v3',
+  );
+  assert.equal(
+    routePuzzle('In a certain code, CAT is written as DBU. How is DOG written in that code?').selectedModel,
+    'v3',
+  );
+  assert.equal(
+    routePuzzle('Alice is twice as old as Bob. What is the age of Alice?').selectedModel,
+    'base',
+  );
+  assert.equal(routePuzzle('Who wrote Hamlet?').category, 'other');
 });
 
