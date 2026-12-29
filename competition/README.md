@@ -27,8 +27,12 @@ python competition/merge.py \
   --hashes-out competition/logs/merged_weights_info.json
 ```
 
-### 3. Run Offline Inference & Validate
+### 3. Install Dependencies & Run Offline Inference
+`competition/requirements.txt` lists the minimal runtime packages for `solve.py` (the Appendix B server already pre-installs Python 3.14, PyTorch 2.13, `transformers 5.19`, `peft 0.22`, and `vLLM 0.32`).
+
 ```bash
+pip install -r competition/requirements.txt
+
 python competition/solve.py \
   --input path/to/dev_unlabeled.jsonl \
   --output-dir competition/local_eval/merged_a05_dev1000 \

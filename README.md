@@ -1,5 +1,7 @@
 # ClueLens
 
+> **Competition submission (Small Brain, Big Reasoning — Innov-AI-tion 2027, IIT Hyderabad):** See **[`competition/README.md`](competition/README.md)** for the official `solve.py`, `merge.py`, `requirements.txt`, logs, and [`competition/REPORT.md`](competition/REPORT.md).
+
 ClueLens is an exam reasoning coach that compares **Base** and **Fine-tuned Qwen3-1.7B** side by side, step by step.
 Learners commit to their own guess before uncovering `FACTS → GOAL → MODEL → STEPS → CHECK → ANSWER`, eliminating hindsight bias.
 Interactive clue ablation lets you switch off or edit individual sentences to observe how each model's reasoning responds.
