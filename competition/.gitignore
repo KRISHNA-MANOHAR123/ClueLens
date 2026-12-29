@@ -1,0 +1,12 @@
+# Do not commit organiser starter kit puzzles, raw model weights, or raw per-puzzle outputs
+starter/
+weights/
+weights_zeroshot/
+local_eval/
+runs/*/adapter/
+runs/*/ckpt/
+__pycache__/
+data/official_dev_160*.jsonl
+data/official_eval_220*.jsonl
+logs/*/generations.jsonl
+logs/*/predictions.csv

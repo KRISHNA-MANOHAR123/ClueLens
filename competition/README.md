@@ -1,31 +1,61 @@
 # ClueLens — Small Brain, Big Reasoning (Reproducibility Guide)
 
-## Reproducing the Submitted Model (Free Kaggle T4 GPU)
+## Reproducing the Submitted Model
+
+### 1. Train the LoRA Adapter (`official_sft_2k`)
+Run on a free Kaggle T4 GPU (or any 8 GB+ CUDA GPU) using the official starter kit `data/train.jsonl`:
 
 ```bash
-# 1. Train balanced LoRA SFT (q/k/v/o, r=16, lr=1e-4, 1 epoch, n=2000 stratified)
 python competition/train_official.py \
   --model Qwen/Qwen3-1.7B \
-  --train competition/starter/small_brain_big_reasoning_starter_kit/data/train.jsonl \
+  --train path/to/starter_kit/data/train.jsonl \
   --out competition/runs/official_sft_2k \
   --n 2000 --epochs 1 --lr 1e-4 --rank 16 --max-len 896 --micro-bs 2 --grad-accum 4
-
-# 2. Evaluate and verify with official validate.py + evaluate.py (alpha=0.5 scaled merge)
-python competition/eval_official.py \
-  --input competition/data/official_eval_220_unlabeled.jsonl \
-  --labels competition/data/official_eval_220.jsonl \
-  --out-dir competition/logs/official_sft_2k_a05 \
-  --adapter competition/runs/official_sft_2k/adapter \
-  --alpha 0.5 --batch-size 16 --max-new-tokens 512
 ```
 
-## Key Artifacts
-- `REPORT.md` — full technical report (approach, ablations, error analysis, compute, SHA-256 hashes)
-- `train_official.py` — reproducible low-VRAM LoRA trainer (writes official `logs/` bundle)
-- `eval_official.py` — official prompt/extractor/validator/scorer wrapper with `--alpha` LoRA interpolation
-- `runs/official_sft_2k/logs/` — `train_config.json`, `log_history.jsonl`, `run_summary.json`
-- `logs/official_zeroshot/`, `logs/official_sft_2k_a10/`, `logs/official_sft_2k_a05/` — validated `predictions.csv`, `generations.jsonl`, and `eval.txt`
+This writes the adapter to `competition/runs/official_sft_2k/adapter/` and the required training logs (`train_config.json`, `log_history.jsonl`, `run_summary.json`) to `competition/runs/official_sft_2k/logs/`.
 
-## Pre-Submission Compliance Reminder
-- Set GitHub repo `KRISHNA-MANOHAR123/ClueLens` and any Hugging Face weight repos to **private** until after the deadline (Section 4 & 6 of the problem statement).
-- Never publish weights before the deadline.
+### 2. Merge at `alpha = 0.5` (no adapter folder)
+Merge the LoRA adapter into `Qwen/Qwen3-1.7B` at `alpha = 0.5` and save a standalone model and tokenizer to `competition/weights/base/`:
+
+```bash
+python competition/merge.py \
+  --base Qwen/Qwen3-1.7B \
+  --adapter competition/runs/official_sft_2k/adapter \
+  --alpha 0.5 \
+  --out competition/weights/base \
+  --hashes-out competition/logs/merged_weights_info.json
+```
+
+### 3. Run Offline Inference & Validate
+```bash
+python competition/solve.py \
+  --input path/to/dev_unlabeled.jsonl \
+  --output-dir competition/local_eval/merged_a05_dev1000 \
+  --weights-dir competition/weights
+
+python path/to/starter_kit/validate.py \
+  competition/local_eval/merged_a05_dev1000/predictions.csv \
+  path/to/starter_kit/data/dev_unlabeled.jsonl \
+  competition/local_eval/merged_a05_dev1000/generations.jsonl
+
+python path/to/starter_kit/evaluate.py \
+  competition/local_eval/merged_a05_dev1000/predictions.csv \
+  path/to/starter_kit/data/dev.jsonl \
+  --details
+```
+
+`competition/solve.py` is the organisers' starter-kit `solve.py` with only two minimal edits: UTF-8 file encoding on the JSONL/CSV `open()` calls and an optional `SOLVE_BATCH` environment variable override (default `48`, matching the official template).
+
+## Model Weights
+- **Download link:** `<WEIGHTS_DOWNLOAD_URL>`
+- **Merged model SHA-256 (`weights/base/model.safetensors`):** `8e47b277008f3acad2e63226ed36974f5fd5141eb969761e247e1a4deeae7587`
+- **Unique parameter count (tied embeddings counted once):** `1,720,574,976` (1.72B)
+
+## Key Files
+- `competition/solve.py` — organisers' inference template (offline, pure-model, `max_new_tokens=1024`)
+- `competition/merge.py` — merges `official_sft_2k` at `alpha=0.5` into `weights/base/`
+- `competition/train_official.py` — reproducible low-VRAM LoRA trainer
+- `competition/REPORT.md` — technical report (approach, ablations, error analysis, compute, hashes)
+- `competition/runs/official_sft_2k/logs/` — `train_config.json`, `log_history.jsonl`, `run_summary.json`
+- `competition/logs/merged_weights_info.json` — merged model SHA-256 and parameter count

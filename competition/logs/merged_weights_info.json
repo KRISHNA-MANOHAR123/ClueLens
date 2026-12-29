@@ -1,0 +1,10 @@
+{
+  "base_model": "Qwen/Qwen3-1.7B",
+  "adapter": "competition/runs/official_sft_2k/adapter",
+  "alpha": 0.5,
+  "merged_dir": "competition\\weights\\base",
+  "n_params": 1720574976,
+  "weight_sha256": {
+    "model.safetensors": "8e47b277008f3acad2e63226ed36974f5fd5141eb969761e247e1a4deeae7587"
+  }
+}
