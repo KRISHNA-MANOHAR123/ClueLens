@@ -1,0 +1,23 @@
+OBJECTIVE: 0.4519
+  seen: 0.3855
+      arith              9/12 = 0.750
+      blood              2/11 = 0.182
+      calendar           9/13 = 0.692
+      coding             1/13 = 0.077
+      direction          3/9 = 0.333
+      scheduling         2/11 = 0.182
+      seating            2/13 = 0.154
+      series             5/7 = 0.714
+  harder: 0.2014
+      arith              6/8 = 0.750
+      blood              1/9 = 0.111
+      calendar           2/7 = 0.286
+      coding             1/7 = 0.143
+      direction          1/11 = 0.091
+      scheduling         0/9 = 0.000
+      seating            0/7 = 0.000
+      series             3/13 = 0.231
+  unseen: 0.9333
+      boolean_logic      20/20 = 1.000
+      modulo_remainder   17/20 = 0.850
+      percentage_change  19/20 = 0.950

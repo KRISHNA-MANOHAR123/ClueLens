@@ -1,0 +1,23 @@
+{
+ "command": "competition/train_official.py --model Qwen/Qwen3-1.7B --train C:\\Users\\KRISHNA MANOHAR\\.gemini\\antigravity\\brain\\5f5dce32-709a-4485-b4fa-d19429b4bf52\\scratch\\ClueLens\\competition\\starter\\small_brain_big_reasoning_starter_kit\\data\\train.jsonl --out competition/runs/official_sft_2k --n 2000 --epochs 1 --lr 1e-4 --rank 16 --max-len 896 --micro-bs 2 --grad-accum 4",
+ "args": {
+  "model": "Qwen/Qwen3-1.7B",
+  "train": "C:\\Users\\KRISHNA MANOHAR\\.gemini\\antigravity\\brain\\5f5dce32-709a-4485-b4fa-d19429b4bf52\\scratch\\ClueLens\\competition\\starter\\small_brain_big_reasoning_starter_kit\\data\\train.jsonl",
+  "out": "competition/runs/official_sft_2k",
+  "n": 2000,
+  "epochs": 1.0,
+  "lr": 0.0001,
+  "rank": 16,
+  "max_len": 896,
+  "micro_bs": 2,
+  "grad_accum": 4,
+  "seed": 42
+ },
+ "data_sha256": "f9e4a165b53f8c7eef492c948a42016ca63256907df06aece9dd87f5ad9ddb05",
+ "versions": {
+  "python": "3.12.0",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.51.3",
+  "peft": "0.15.2"
+ }
+}

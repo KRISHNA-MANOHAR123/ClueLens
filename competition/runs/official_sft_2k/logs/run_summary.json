@@ -1,0 +1,13 @@
+{
+ "gpus": [
+  "NVIDIA GeForce RTX 5060 Laptop GPU"
+ ],
+ "wall_seconds": 1057.3,
+ "gpu_hours": 0.2937,
+ "peak_vram_mib": 6727.0,
+ "global_steps": 250,
+ "train_loss": 0.49334,
+ "weight_sha256": {
+  "adapter\\adapter_model.safetensors": "cb5bf60b934c00fe08f585a7bf8d8007a6311ab13efda4f0e7117750da77d9af"
+ }
+}
