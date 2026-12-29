@@ -52,7 +52,7 @@ python path/to/starter_kit/evaluate.py \
 `competition/solve.py` is the organisers' starter-kit `solve.py` with only two minimal edits: UTF-8 file encoding on the JSONL/CSV `open()` calls and an optional `SOLVE_BATCH` environment variable override (default `48`, matching the official template).
 
 ## Model Weights
-- **Download link:** `<WEIGHTS_DOWNLOAD_URL>`
+- **Download link (pinned revision):** [krishnamanohar01/cluelens-qwen3-1.7b-merged-a05 @ `8a1819c`](https://huggingface.co/krishnamanohar01/cluelens-qwen3-1.7b-merged-a05/tree/8a1819c6ebe3d3a61c81cbe6b726d48043ed2a6d) (`https://huggingface.co/krishnamanohar01/cluelens-qwen3-1.7b-merged-a05`, revision `8a1819c6ebe3d3a61c81cbe6b726d48043ed2a6d`)
 - **Merged model SHA-256 (`weights/base/model.safetensors`):** `8e47b277008f3acad2e63226ed36974f5fd5141eb969761e247e1a4deeae7587`
 - **Unique parameter count (tied embeddings counted once):** `1,720,574,976` (1.72B)
 
