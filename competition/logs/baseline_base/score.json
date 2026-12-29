@@ -1,0 +1,113 @@
+{
+  "stand_in_scorer": true,
+  "appendix_a_compliant": true,
+  "buckets": {
+    "seen": {
+      "family_avg_acc": 0.5,
+      "families": {
+        "arithmetic": {
+          "correct": 5,
+          "total": 8,
+          "acc": 0.625
+        },
+        "blood_relations": {
+          "correct": 2,
+          "total": 8,
+          "acc": 0.25
+        },
+        "clocks_and_calendars": {
+          "correct": 3,
+          "total": 8,
+          "acc": 0.375
+        },
+        "coding_decoding": {
+          "correct": 3,
+          "total": 8,
+          "acc": 0.375
+        },
+        "direction_sense": {
+          "correct": 6,
+          "total": 8,
+          "acc": 0.75
+        },
+        "scheduling": {
+          "correct": 4,
+          "total": 8,
+          "acc": 0.5
+        },
+        "seating": {
+          "correct": 1,
+          "total": 8,
+          "acc": 0.125
+        },
+        "series": {
+          "correct": 8,
+          "total": 8,
+          "acc": 1.0
+        }
+      }
+    },
+    "harder": {
+      "family_avg_acc": 0.3438,
+      "families": {
+        "arithmetic": {
+          "correct": 4,
+          "total": 8,
+          "acc": 0.5
+        },
+        "blood_relations": {
+          "correct": 1,
+          "total": 8,
+          "acc": 0.125
+        },
+        "clocks_and_calendars": {
+          "correct": 2,
+          "total": 8,
+          "acc": 0.25
+        },
+        "coding_decoding": {
+          "correct": 1,
+          "total": 8,
+          "acc": 0.125
+        },
+        "direction_sense": {
+          "correct": 4,
+          "total": 8,
+          "acc": 0.5
+        },
+        "scheduling": {
+          "correct": 6,
+          "total": 8,
+          "acc": 0.75
+        },
+        "seating": {
+          "correct": 4,
+          "total": 8,
+          "acc": 0.5
+        },
+        "series": {
+          "correct": 0,
+          "total": 8,
+          "acc": 0.0
+        }
+      }
+    },
+    "unseen": {
+      "family_avg_acc": 0.75,
+      "families": {
+        "boolean_logic": {
+          "correct": 8,
+          "total": 8,
+          "acc": 1.0
+        },
+        "modulo_remainder": {
+          "correct": 4,
+          "total": 8,
+          "acc": 0.5
+        }
+      }
+    }
+  },
+  "contest_objective": 0.5255,
+  "formula": "seen^0.3 * harder^0.3 * unseen^0.4"
+}

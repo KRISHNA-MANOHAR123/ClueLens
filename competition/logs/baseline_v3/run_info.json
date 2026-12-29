@@ -1,0 +1,27 @@
+{
+  "weights_dir": "C:\\Users\\KRISHNA MANOHAR\\.gemini\\antigravity\\brain\\5f5dce32-709a-4485-b4fa-d19429b4bf52\\scratch\\adapters\\reasoning_v3",
+  "base_model": "Qwen/Qwen3-1.7B",
+  "is_adapter": true,
+  "weight_hashes_sha256": {
+    "adapter_model.safetensors": "907bb9c8ca33421985f4c1810baaf0b58568f63298317889ed7085677c523566"
+  },
+  "total_params": 1726997504,
+  "trainable_params": 0,
+  "max_new_tokens": 512,
+  "votes": 1,
+  "temperature": null,
+  "seed": 42,
+  "offline": true,
+  "num_examples": 144,
+  "avg_tokens_per_puzzle": 70.16,
+  "elapsed_seconds": 137.36,
+  "gpu_hours": 0.03815,
+  "hardware": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "versions": {
+    "python": "3.12.0",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.51.3",
+    "peft": "0.15.2"
+  },
+  "input_sha256": "0e16caa9b660a3df66bb0fecc7e7bf48f92a83707202cbd969536335f3bf98c2"
+}

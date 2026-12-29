@@ -1,0 +1,27 @@
+{
+  "weights_dir": "Qwen/Qwen3-1.7B",
+  "base_model": "Qwen/Qwen3-1.7B",
+  "is_adapter": false,
+  "weight_hashes_sha256": {
+    "base": "Qwen/Qwen3-1.7B"
+  },
+  "total_params": 1720574976,
+  "trainable_params": 1720574976,
+  "max_new_tokens": 512,
+  "votes": 1,
+  "temperature": null,
+  "seed": 42,
+  "offline": true,
+  "num_examples": 144,
+  "avg_tokens_per_puzzle": 131.64,
+  "elapsed_seconds": 161.14,
+  "gpu_hours": 0.04476,
+  "hardware": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "versions": {
+    "python": "3.12.0",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.51.3",
+    "peft": "0.15.2"
+  },
+  "input_sha256": "0e16caa9b660a3df66bb0fecc7e7bf48f92a83707202cbd969536335f3bf98c2"
+}

@@ -1,0 +1,145 @@
+id,prediction
+dv_seen_seating_000,<final answer>Hari
+dv_seen_seating_001,<final answer> Jay
+dv_seen_seating_002,<final answer>Bala
+dv_seen_seating_003,<final answer>Hari
+dv_seen_seating_004,<final answer> Esha
+dv_seen_seating_005,<final answer> Hari
+dv_seen_seating_006,Farid**
+dv_seen_seating_007,<final answer> Asha
+dv_hard_seating_000,<final answer>Hari
+dv_hard_seating_001,Esha
+dv_hard_seating_002,Gita
+dv_hard_seating_003,<final answer> Farid
+dv_hard_seating_004,Dev
+dv_hard_seating_005,Jay < Asha < Gita < Chitra < Esha < B
+dv_hard_seating_006,Farid**
+dv_hard_seating_007,<final answer> Dev
+dv_seen_blood_relations_000,Mother
+dv_seen_blood_relations_001,sister
+dv_seen_blood_relations_002,Mother
+dv_seen_blood_relations_003,grandfather
+dv_seen_blood_relations_004,mother
+dv_seen_blood_relations_005,father
+dv_seen_blood_relations_006,mother
+dv_seen_blood_relations_007,mother
+dv_hard_blood_relations_000,sister
+dv_hard_blood_relations_001,mother
+dv_hard_blood_relations_002,Brother
+dv_hard_blood_relations_003,mother
+dv_hard_blood_relations_004,aunt
+dv_hard_blood_relations_005,Father
+dv_hard_blood_relations_006,sister
+dv_hard_blood_relations_007,Sibling
+dv_seen_scheduling_000,Thursday
+dv_seen_scheduling_001,Wednesday
+dv_seen_scheduling_002,Saturday
+dv_seen_scheduling_003,Wednesday
+dv_seen_scheduling_004,Sunday
+dv_seen_scheduling_005,Sunday
+dv_seen_scheduling_006,Friday
+dv_seen_scheduling_007,Wednesday
+dv_hard_scheduling_000,Monday
+dv_hard_scheduling_001,Monday
+dv_hard_scheduling_002,Saturday
+dv_hard_scheduling_003,Sunday
+dv_hard_scheduling_004,Friday
+dv_hard_scheduling_005,Sunday
+dv_hard_scheduling_006,Wednesday}
+dv_hard_scheduling_007,Tuesday
+dv_seen_direction_sense_000,West
+dv_seen_direction_sense_001,South-East
+dv_seen_direction_sense_002,Southwest
+dv_seen_direction_sense_003,North
+dv_seen_direction_sense_004,South-West
+dv_seen_direction_sense_005,South-West
+dv_seen_direction_sense_006,South-West
+dv_seen_direction_sense_007,Northwest
+dv_hard_direction_sense_000,North
+dv_hard_direction_sense_001,East
+dv_hard_direction_sense_002,North-West
+dv_hard_direction_sense_003,North
+dv_hard_direction_sense_004,North-West
+dv_hard_direction_sense_005,North-East
+dv_hard_direction_sense_006,North-East
+dv_hard_direction_sense_007,North-East
+dv_seen_coding_decoding_000,LCO
+dv_seen_coding_decoding_001,LJU
+dv_seen_coding_decoding_002,UYP
+dv_seen_coding_decoding_003,VGF
+dv_seen_coding_decoding_004,<final answer> OGA
+dv_seen_coding_decoding_005,DQZ
+dv_seen_coding_decoding_006,OCR
+dv_seen_coding_decoding_007,JCV
+dv_hard_coding_decoding_000,ATO
+dv_hard_coding_decoding_001,WYR
+dv_hard_coding_decoding_002,YQV
+dv_hard_coding_decoding_003,FSB
+dv_hard_coding_decoding_004,KXW
+dv_hard_coding_decoding_005,SHQ
+dv_hard_coding_decoding_006,OHA
+dv_hard_coding_decoding_007,B
+dv_seen_series_000,85
+dv_seen_series_001,38
+dv_seen_series_002,30
+dv_seen_series_003,62
+dv_seen_series_004,19
+dv_seen_series_005,80
+dv_seen_series_006,53
+dv_seen_series_007,86
+dv_hard_series_000,<final answer> 44
+dv_hard_series_001,40
+dv_hard_series_002,14
+dv_hard_series_003,28
+dv_hard_series_004,18
+dv_hard_series_005,304
+dv_hard_series_006,37
+dv_hard_series_007,51
+dv_seen_clocks_and_calendars_000,<final answer> 125
+dv_seen_clocks_and_calendars_001,60
+dv_seen_clocks_and_calendars_002,<final answer> 145
+dv_seen_clocks_and_calendars_003,<final answer> 75
+dv_seen_clocks_and_calendars_004,60
+dv_seen_clocks_and_calendars_005,<final answer> 95
+dv_seen_clocks_and_calendars_006,98
+dv_seen_clocks_and_calendars_007,180
+dv_hard_clocks_and_calendars_000,<final answer> 67.5
+dv_hard_clocks_and_calendars_001,<final answer> 22.5
+dv_hard_clocks_and_calendars_002,57.5
+dv_hard_clocks_and_calendars_003,<final answer> 112.5
+dv_hard_clocks_and_calendars_004,<final answer> 132.5
+dv_hard_clocks_and_calendars_005,32.5**
+dv_hard_clocks_and_calendars_006,<final answer> 107.5
+dv_hard_clocks_and_calendars_007,<final answer>107.5
+dv_seen_arithmetic_000,50
+dv_seen_arithmetic_001,60
+dv_seen_arithmetic_002,121
+dv_seen_arithmetic_003,<final answer>165
+dv_seen_arithmetic_004,<final answer>117
+dv_seen_arithmetic_005,95
+dv_seen_arithmetic_006,<final answer>20
+dv_seen_arithmetic_007,56
+dv_hard_arithmetic_000,<final answer>261
+dv_hard_arithmetic_001,226
+dv_hard_arithmetic_002,<final answer>113
+dv_hard_arithmetic_003,<final answer> 94
+dv_hard_arithmetic_004,52
+dv_hard_arithmetic_005,75
+dv_hard_arithmetic_006,<final answer>59
+dv_hard_arithmetic_007,65
+dv_unseen_boolean_logic_000,False
+dv_unseen_boolean_logic_001,True
+dv_unseen_boolean_logic_002,False
+dv_unseen_boolean_logic_003,False
+dv_unseen_boolean_logic_004,True
+dv_unseen_boolean_logic_005,False
+dv_unseen_boolean_logic_006,False
+dv_unseen_boolean_logic_007,True
+dv_unseen_modulo_remainder_000,4
+dv_unseen_modulo_remainder_001,4
+dv_unseen_modulo_remainder_002,4
+dv_unseen_modulo_remainder_003,<final answer> 0
+dv_unseen_modulo_remainder_004,$$
+dv_unseen_modulo_remainder_005,<final answer> 2
+dv_unseen_modulo_remainder_006,<final answer> 0
+dv_unseen_modulo_remainder_007,6
